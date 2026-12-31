@@ -1,0 +1,83 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0000000000000000A11CE0C8 /* index.html in Resources */ = {isa = PBXBuildFile; fileRef = 0000000000000000A11CE064 /* index.html */; };
+		0000000000000000A11CE0C9 /* world.js in Resources */ = {isa = PBXBuildFile; fileRef = 0000000000000000A11CE065 /* world.js */; };
+		0000000000000000A11CE0CA /* town.js in Resources */ = {isa = PBXBuildFile; fileRef = 0000000000000000A11CE066 /* town.js */; };
+		0000000000000000A11CE0CB /* notes.js in Resources */ = {isa = PBXBuildFile; fileRef = 0000000000000000A11CE067 /* notes.js */; };
+		0000000000000000A11CE0CC /* obsidian.js in Resources */ = {isa = PBXBuildFile; fileRef = 0000000000000000A11CE068 /* obsidian.js */; };
+		0000000000000000A11CE0CD /* people.js in Resources */ = {isa = PBXBuildFile; fileRef = 0000000000000000A11CE069 /* people.js */; };
+		0000000000000000A11CE0CE /* shops.js in Resources */ = {isa = PBXBuildFile; fileRef = 0000000000000000A11CE06A /* shops.js */; };
+		0000000000000000A11CE0CF /* world in Resources */ = {isa = PBXBuildFile; fileRef = 0000000000000000A11CE06B /* world */; };
+		0000000000000000A11CE0D0 /* lib in Resources */ = {isa = PBXBuildFile; fileRef = 0000000000000000A11CE06C /* lib */; };
+		0000000000000000A11CE0D1 /* covers in Resources */ = {isa = PBXBuildFile; fileRef = 0000000000000000A11CE06D /* covers */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0000000000000000A11CE006 /* LanternRow.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LanternRow.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0000000000000000A11CE064 /* index.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = index.html; path = ../index.html; sourceTree = "<group>"; };
+		0000000000000000A11CE065 /* world.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = world.js; path = ../world.js; sourceTree = "<group>"; };
+		0000000000000000A11CE066 /* town.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = town.js; path = ../town.js; sourceTree = "<group>"; };
+		0000000000000000A11CE067 /* notes.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = notes.js; path = ../notes.js; sourceTree = "<group>"; };
+		0000000000000000A11CE068 /* obsidian.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = obsidian.js; path = ../obsidian.js; sourceTree = "<group>"; };
+		0000000000000000A11CE069 /* people.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = people.js; path = ../people.js; sourceTree = "<group>"; };
+		0000000000000000A11CE06A /* shops.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = shops.js; path = ../shops.js; sourceTree = "<group>"; };
+		0000000000000000A11CE06B /* world */ = {isa = PBXFileReference; lastKnownFileType = folder; name = world; path = ../world; sourceTree = "<group>"; };
+		0000000000000000A11CE06C /* lib */ = {isa = PBXFileReference; lastKnownFileType = folder; name = lib; path = ../lib; sourceTree = "<group>"; };
+		0000000000000000A11CE06D /* covers */ = {isa = PBXFileReference; lastKnownFileType = folder; name = covers; path = ../covers; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		0000000000000000A11CE011 = {isa = PBXFileSystemSynchronizedBuildFileExceptionSet; membershipExceptions = (LanternRow.entitlements, ); target = 0000000000000000A11CE007; };
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		0000000000000000A11CE004 /* LanternRow */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (0000000000000000A11CE011, ); path = LanternRow; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0000000000000000A11CE009 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = ( ); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0000000000000000A11CE002 = {isa = PBXGroup; children = (0000000000000000A11CE004 /* LanternRow */, 0000000000000000A11CE003 /* Site */, 0000000000000000A11CE005 /* Products */, ); sourceTree = "<group>"; };
+		0000000000000000A11CE003 /* Site */ = {isa = PBXGroup; children = (0000000000000000A11CE064 /* index.html */, 0000000000000000A11CE065 /* world.js */, 0000000000000000A11CE066 /* town.js */, 0000000000000000A11CE067 /* notes.js */, 0000000000000000A11CE068 /* obsidian.js */, 0000000000000000A11CE069 /* people.js */, 0000000000000000A11CE06A /* shops.js */, 0000000000000000A11CE06B /* world */, 0000000000000000A11CE06C /* lib */, 0000000000000000A11CE06D /* covers */, ); name = Site; sourceTree = "<group>"; };
+		0000000000000000A11CE005 /* Products */ = {isa = PBXGroup; children = (0000000000000000A11CE006 /* LanternRow.app */, ); name = Products; sourceTree = "<group>"; };
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0000000000000000A11CE007 /* LanternRow */ = {isa = PBXNativeTarget; buildConfigurationList = 0000000000000000A11CE00C; buildPhases = (0000000000000000A11CE008 /* Sources */, 0000000000000000A11CE009 /* Frameworks */, 0000000000000000A11CE00A /* Resources */, ); buildRules = ( ); dependencies = ( ); fileSystemSynchronizedGroups = (0000000000000000A11CE004 /* LanternRow */, ); name = LanternRow; productName = LanternRow; productReference = 0000000000000000A11CE006 /* LanternRow.app */; productType = "com.apple.product-type.application"; };
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		0000000000000000A11CE001 /* Project object */ = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastSwiftUpdateCheck = 2700; LastUpgradeCheck = 2700; }; buildConfigurationList = 0000000000000000A11CE00B; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base, ); mainGroup = 0000000000000000A11CE002; minimizedProjectReferenceProxies = 1; preferredProjectObjectVersion = 77; productRefGroup = 0000000000000000A11CE005 /* Products */; projectDirPath = ""; projectRoot = ""; targets = (0000000000000000A11CE007 /* LanternRow */, ); };
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0000000000000000A11CE00A /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (0000000000000000A11CE0C8 /* index.html in Resources */, 0000000000000000A11CE0C9 /* world.js in Resources */, 0000000000000000A11CE0CA /* town.js in Resources */, 0000000000000000A11CE0CB /* notes.js in Resources */, 0000000000000000A11CE0CC /* obsidian.js in Resources */, 0000000000000000A11CE0CD /* people.js in Resources */, 0000000000000000A11CE0CE /* shops.js in Resources */, 0000000000000000A11CE0CF /* world in Resources */, 0000000000000000A11CE0D0 /* lib in Resources */, 0000000000000000A11CE0D1 /* covers in Resources */, ); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0000000000000000A11CE008 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = ( ); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0000000000000000A11CE00D /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; COPY_PHASE_STRIP = NO; ENABLE_USER_SCRIPT_SANDBOXING = YES; GCC_NO_COMMON_BLOCKS = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.4; MACOSX_DEPLOYMENT_TARGET = 14.4; SDKROOT = auto; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx"; SWIFT_VERSION = 5.0; DEBUG_INFORMATION_FORMAT = dwarf; ENABLE_TESTABILITY = YES; GCC_OPTIMIZATION_LEVEL = 0; ONLY_ACTIVE_ARCH = YES; SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)"; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; }; name = Debug; };
+		0000000000000000A11CE00E /* Release */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; COPY_PHASE_STRIP = NO; ENABLE_USER_SCRIPT_SANDBOXING = YES; GCC_NO_COMMON_BLOCKS = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.4; MACOSX_DEPLOYMENT_TARGET = 14.4; SDKROOT = auto; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx"; SWIFT_VERSION = 5.0; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; SWIFT_COMPILATION_MODE = wholemodule; }; name = Release; };
+		0000000000000000A11CE00F /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor; "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = LanternRow/LanternRow.entitlements; "CODE_SIGN_IDENTITY[sdk=macosx*]" = "-"; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = ""; ENABLE_HARDENED_RUNTIME = YES; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = "Lantern Row"; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education"; "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphone*]" = YES; "INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphone*]" = YES; "INFOPLIST_KEY_UIRequiresFullScreen[sdk=iphone*]" = NO; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks"; "LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks"; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = app.lanternrow.LanternRow; PRODUCT_NAME = LanternRow; SWIFT_EMIT_LOC_STRINGS = NO; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Debug; };
+		0000000000000000A11CE010 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor; "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = LanternRow/LanternRow.entitlements; "CODE_SIGN_IDENTITY[sdk=macosx*]" = "-"; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = ""; ENABLE_HARDENED_RUNTIME = YES; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = "Lantern Row"; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education"; "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphone*]" = YES; "INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphone*]" = YES; "INFOPLIST_KEY_UIRequiresFullScreen[sdk=iphone*]" = NO; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks"; "LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks"; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = app.lanternrow.LanternRow; PRODUCT_NAME = LanternRow; SWIFT_EMIT_LOC_STRINGS = NO; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Release; };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0000000000000000A11CE00B = {isa = XCConfigurationList; buildConfigurations = (0000000000000000A11CE00D /* Debug */, 0000000000000000A11CE00E /* Release */, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		0000000000000000A11CE00C = {isa = XCConfigurationList; buildConfigurations = (0000000000000000A11CE00F /* Debug */, 0000000000000000A11CE010 /* Release */, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+/* End XCConfigurationList section */
+	};
+	rootObject = 0000000000000000A11CE001 /* Project object */;
+}

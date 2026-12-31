@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Lantern Row</title>
+<meta name="claude:search" content="Lantern Row is a small walkable 3D town street on a moonlit night where each shop holds a set of notes: Land Economy, History, AI and Projects. Past the church a quay looks out on a galaxy sky. Walk with the keyboard, mouse or touch, step inside a shop and open a poster to read. Notes can be written, edited or imported from Markdown or an Obsidian folder. A lamplit old-town study world, or 3D notes site.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Libre+Baskerville:wght@400;700&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0d121b;--panel:#21172a;--line:#4a3550;--ink:#fbeee6;--soft:#d3bcc0;--a:#ffb45e;--sign:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif}
+button,input,textarea,select{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:4px;background:#2b1e35;cursor:pointer}
+button:hover{border-color:var(--a)}:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.main{background:var(--a);border-color:var(--a);color:#1b1220;font-weight:600}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;background:linear-gradient(#0d1522,#1b2a3e 60%,#0c0f15 61%)}
+.hud{position:fixed;z-index:2;pointer-events:none}.hud>*{pointer-events:auto}
+#top{inset:0 0 auto;padding:14px 16px 50px;pointer-events:none;background:linear-gradient(#070b12b0,#0000);display:flex;align-items:start;justify-content:space-between;gap:12px}
+h1{margin:0;white-space:nowrap;font:400 30px/1.1 "Libre Baskerville",Baskerville,serif;text-shadow:0 2px 14px #0009}
+#all{flex:none}
+#say{margin:4px 0 0;font-size:15px;line-height:1.35;text-shadow:0 1px 6px #000;max-width:34ch}
+#foot{inset:auto 0 0;padding:40px 16px 16px;display:grid;gap:12px;justify-items:center;background:linear-gradient(#0000,#070b12b8);pointer-events:none}
+#go{font:600 20px/1.2 var(--sign);padding:10px 22px}
+#dir{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:100%;padding:3px}
+#dir button{flex:none;background:#141a24d9;border-bottom:3px solid var(--c);font:600 18px/1.2 var(--sign)}
+#dot{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff9;pointer-events:none}
+#stick{position:fixed;width:110px;height:110px;margin:-55px;border-radius:50%;border:2px solid #fff6;pointer-events:none;z-index:2}
+#stick i{position:absolute;left:33px;top:33px;width:40px;height:40px;border-radius:50%;background:#fff9}
+</style>
+<canvas id="view" tabindex="0" aria-label="3D street. Use W A S D to walk, or the All notes button to read without walking."></canvas>
+<div id="dot"></div><div id="stick" hidden><i></i></div>
+<div id="top" class="hud"><div style="pointer-events:none"><h1>Lantern Row</h1><p id="say">Lighting the lamps…</p></div><div class="bar" style="margin:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end"><button id="relink" class="main" hidden>Reconnect Obsidian</button><button id="edit">Edit shops</button><button id="all">All notes</button></div></div>
+<div id="foot" class="hud"><button id="go" class="main" hidden></button><nav id="dir" aria-label="Go to a place"></nav></div>
+
+<style>
+#sheet{--paper:#fff;--rail:#f6f7f9;--ink:#1c2330;--soft:#5b6577;--line:#e1e5eb;--land:#1a7057;--history:#a83c2c;--ai:#2459a8;--projects:#8d3673;--tip:#1a7057;--warn:#b3541e;--ask:#6a45b0;
+ color-scheme:light;position:fixed;inset:0;z-index:5;background:var(--paper);color:var(--ink);font:400 15px/1.55 Inter,system-ui,sans-serif;display:grid;grid-template:auto minmax(0,1fr)/280px minmax(0,1fr) 230px}
+#sheet[data-tone=dark]{--paper:#14181f;--rail:#191e27;--ink:#e8ebf0;--soft:#a2abba;--line:#2b323e;--land:#6cc7a5;--history:#f09480;--ai:#86b4f5;--projects:#e092c6;--tip:#6cc7a5;--warn:#f0a26f;--ask:#bba0f0;color-scheme:dark}
+#sheet.wide{grid-template-columns:0 minmax(0,1fr) 230px}#sheet.wide #list{visibility:hidden;padding:0}
+#sheet button{min-height:36px;padding:5px 13px;font-size:14px;font-weight:500;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink)}#sheet button:hover{border-color:var(--a)}
+#sheet .main{background:var(--a);border-color:var(--a);color:var(--paper)}
+#sheet header{grid-column:1/-1;display:flex;gap:8px;align-items:center;padding:9px 14px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,color-mix(in srgb,var(--a) 15%,var(--paper)),var(--paper) 60%)}
+#crumbs{flex:1;display:flex;align-items:baseline;gap:6px;white-space:nowrap;overflow:hidden}#sheet h2#name{margin:0;font:600 15px/1.4 Inter,system-ui,sans-serif;color:var(--a);flex:none}#trail{color:var(--soft);overflow:hidden;text-overflow:ellipsis}
+#msg{margin:0;font-size:13px;color:var(--soft);max-width:34ch}#msg:empty{display:none}
+#list{overflow:auto;padding:14px 10px 40px;border-right:1px solid var(--line);background:linear-gradient(180deg,color-mix(in srgb,var(--a) 13%,var(--rail)),var(--rail) 340px)}
+#find{width:100%;min-height:38px;padding:6px 12px;margin-bottom:10px;background:var(--paper);border:1px solid var(--line);border-radius:7px;font-size:14px}
+#list summary{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:7px;cursor:pointer;list-style:none}#list summary::-webkit-details-marker{display:none}#list summary:hover{background:color-mix(in srgb,var(--a) 10%,transparent)}
+#list summary::before{content:"";flex:none;width:6px;height:6px;border:solid var(--soft);border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);margin-right:2px}#list details[open]>summary::before{transform:rotate(45deg)}
+#list summary span{flex:1}#list small{color:var(--soft);font-size:12px}.subject>summary{font-weight:600}.subject>summary span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--a);margin-right:9px}.paper{margin-left:14px}
+#sheet #list button{display:block;width:calc(100% - 22px);margin-left:22px;text-align:left;border:0;background:none;font-weight:400;line-height:1.35;color:var(--soft)}#sheet #list button:hover{color:var(--ink);background:color-mix(in srgb,var(--a) 8%,transparent)}
+#sheet #list button[aria-current=true]{background:color-mix(in srgb,var(--a) 18%,var(--paper));color:var(--ink);font-weight:500}#list .meta{padding:4px 8px 4px 22px;margin:0}
+#page,#toc{background:linear-gradient(180deg,color-mix(in srgb,var(--a) 9%,var(--paper)),var(--paper) 620px)}#page{overflow:auto;padding-bottom:80px;scroll-padding-top:24px}#page>*:not(#cover){width:min(720px,100% - 48px);margin-inline:auto}#page>form,#page>.meta{margin-top:36px}
+#cover{position:relative}#cover .art{height:clamp(150px,25vh,250px)}#cover.none .art{height:44px}#cover.move .art{cursor:ns-resize;touch-action:none}
+#cover>.tools{position:absolute;right:16px;bottom:12px;display:flex;gap:6px}#cover>.tools button{background:color-mix(in srgb,var(--paper) 90%,transparent);border-color:transparent;font-size:13px;min-height:32px}
+#covers{position:absolute;right:16px;top:calc(100% + 6px);z-index:2;width:min(380px,100% - 32px);padding:14px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px #0004}#covers h3{margin:0 0 7px;font:600 13px/1.4 Inter,sans-serif;color:var(--soft)}.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:13px}#sheet .tile{height:46px;border:0;padding:0}#sheet .tile:hover{outline:2px solid var(--a);outline-offset:2px}#covers .bar{margin:0}
+#text{font:400 18px/1.7 "Source Serif 4",Georgia,serif;overflow-wrap:anywhere;padding-top:30px}#text .meta{font-family:Inter,sans-serif;margin:0 0 6px}#text h1{font:600 clamp(30px,4vw,42px)/1.15 "Source Serif 4",Georgia,serif;letter-spacing:-.012em;margin:0 0 18px;text-shadow:none}
+#text h2{display:inline;font:600 25px/1.3 "Source Serif 4",Georgia,serif;color:inherit}#text h3{font:600 19px/1.4 "Source Serif 4",Georgia,serif;margin:22px 0 4px;color:var(--a)}#text p{margin:0 0 14px}#text li{margin:4px 0}#text li::marker{color:var(--a)}
+.part{border-top:1px solid var(--line);margin-top:26px;padding-top:18px}.part>summary{cursor:pointer;list-style:none;margin-bottom:10px}.part>summary::-webkit-details-marker{display:none}.part>summary::before{content:"";display:inline-block;width:5px;height:22px;border-radius:3px;background:linear-gradient(var(--a),color-mix(in srgb,var(--a) 35%,var(--paper)));margin-right:12px;vertical-align:-3px}.part:not([open])>summary::after{content:"Show";font:500 13px Inter,sans-serif;color:var(--soft);margin-left:12px}
+#text a{color:var(--a)}#text mark{background:#ffe48a;color:#2a2410;padding:0 3px;border-radius:3px}.scroll{overflow-x:auto;margin:16px 0}#text table{border-collapse:collapse;width:100%;font:15px/1.5 Inter,sans-serif}#text td,#text th{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}#text th{background:color-mix(in srgb,var(--a) 11%,var(--paper));font-weight:600}
+#text pre{overflow-x:auto;background:var(--rail);padding:14px;border-radius:8px;font-size:14px}#text img{max-width:100%;border-radius:8px}#text .lost{margin:0 0 22px;padding:12px 16px;border-radius:9px;background:color-mix(in srgb,var(--a) 10%,var(--paper));font:14px/1.5 Inter,sans-serif}#text hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+#text blockquote{--c:var(--a);margin:18px 0;padding:13px 18px;border-radius:9px;background:color-mix(in srgb,var(--c) 9%,var(--paper))}#text blockquote>:last-child{margin-bottom:0}.callout>strong{display:block;font:600 14px/1.5 Inter,sans-serif;color:var(--c);margin-bottom:3px}#text [data-k=tip]{--c:var(--tip)}#text [data-k=warn]{--c:var(--warn)}#text [data-k=ask]{--c:var(--ask)}
+#toc{overflow:auto;padding:34px 16px 30px 8px}#toc h3{margin:0 0 6px;padding-left:12px;font:600 13px/1.4 Inter,sans-serif;color:var(--soft)}#sheet #toc button{display:block;width:100%;min-height:0;padding:5px 12px;text-align:left;border:0;border-left:2px solid var(--line);border-radius:0;background:none;color:var(--soft);font-size:13.5px;font-weight:400;line-height:1.4}#sheet #toc .H3{padding-left:24px}#sheet #toc button:hover{color:var(--ink)}#sheet #toc button[aria-current=true]{border-color:var(--a);color:var(--ink);font-weight:500}
+#sheet .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#text .foot{border-top:1px solid var(--line);margin-top:36px;padding-top:16px}.meta{color:var(--soft);font-size:14px}
+form{display:grid;gap:16px}form label{display:grid;gap:6px;font-weight:500}form h3{font:600 17px/1.4 Inter,sans-serif}form input,form select,form textarea{padding:9px 12px;min-height:42px;background:var(--paper);border:1px solid var(--line);border-radius:7px;width:100%;font-size:16px}#f-title{font:600 24px/1.3 "Source Serif 4",Georgia,serif}form textarea{min-height:48vh;resize:vertical;font:400 17px/1.7 "Source Serif 4",Georgia,serif}
+@media(max-width:1080px){#sheet,#sheet.wide{grid-template-columns:250px minmax(0,1fr)}#sheet.wide{grid-template-columns:0 minmax(0,1fr)}#toc{display:none}}
+@media(max-width:700px){#sheet,#sheet.wide{grid-template:auto minmax(0,1fr)/minmax(0,1fr)}#sheet header{flex-wrap:wrap}#crumbs{order:1;flex-basis:100%}#msg{order:2;flex-basis:100%;max-width:none}#menu{display:none}#list{border:0}#sheet:not(.read) #page,#sheet.read #list{display:none}#sheet.wide #list{visibility:visible;padding:14px 10px 40px}#text{font-size:17px}}
+#sheet:not(.read) #back{display:none}@media(min-width:701px){#sheet #back{display:none}}
+@media(hover:hover){#cover>.tools{opacity:0;transition:opacity .15s}#cover:hover>.tools,#cover:focus-within>.tools,#cover.none>.tools,#cover.move>.tools{opacity:1}}
+#more{border-top:1px solid var(--line);margin-top:16px;padding-top:10px}
+#page fieldset{margin:0;padding:18px 20px 20px;border:1px solid var(--line);border-radius:12px;background:var(--paper);display:grid;gap:14px;box-shadow:inset 4px 0 0 var(--c)}#page fieldset label{color:var(--ink)}#page .looks{display:flex;flex-wrap:wrap;gap:10px}
+#page .looks label{display:block;position:relative;width:38px;height:38px}#page .looks input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}#page .looks span{display:block;height:100%;border-radius:50%;background:var(--c);border:3px solid var(--paper);box-shadow:0 0 0 1px var(--line)}#page .looks input:checked+span{box-shadow:0 0 0 3px var(--ink)}#page .looks input:focus-visible+span{outline:3px solid var(--a);outline-offset:4px}
+</style>
+<section id="sheet" hidden role="dialog" aria-labelledby="name"><header><button id="menu" aria-expanded="true" aria-controls="list">Contents</button><button id="back">Back to list</button><div id="crumbs"><h2 id="name"></h2><span id="trail"></span></div><p id="msg" role="status"></p><button id="new">New note</button><button id="imp">Link or import</button><button id="tone" title="Switch between light and dark pages"></button><button id="shut" class="main">Back to town</button></header>
+<div id="list"><input id="find" type="search" placeholder="Search all notes" aria-label="Search all notes"><div id="items"></div><div id="more"><button id="shops">Edit shops</button><button id="backup">Back up or restore</button></div></div><div id="page"></div><nav id="toc" aria-label="On this page"></nav></section>
+<input id="files" type="file" multiple accept=".md,.markdown,.txt" hidden><input id="folder" type="file" webkitdirectory hidden>
+
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<script src="./lib/marked.min.js"></script><script src="./lib/purify.min.js"></script>
+<script>function lost(){if(self.gone)return;self.gone=1;let n=9;try{n=+sessionStorage.lost||0;sessionStorage.lost=n+1}catch{}if(n<6)setTimeout(()=>location.reload(),300);else document.getElementById('say').textContent='Part of the site did not load. Reload the page to try again.'}</script>
+<script type="module" src="./notes.js" onerror="lost()"></script>
+<script type="module" src="./world.js" onerror="lost()"></script>
+</body></html>

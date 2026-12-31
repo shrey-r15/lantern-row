@@ -1,0 +1,5 @@
+blender/assets/
+*.blend1
+.DS_Store
+xcuserdata/
+.env
